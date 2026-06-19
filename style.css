@@ -1,0 +1,122 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    text-align: center;
+    min-width: 400px;
+}
+
+h1 {
+    color: #fff;
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    text-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+.stats {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #fff;
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+    padding: 10px 20px;
+    background: rgba(0,0,0,0.2);
+    border-radius: 12px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+#resetBtn {
+    padding: 8px 20px;
+    font-size: 1rem;
+    border: none;
+    border-radius: 8px;
+    background: #ff6b6b;
+    color: #fff;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#resetBtn:hover {
+    background: #ff4757;
+    transform: scale(1.05);
+}
+
+.game-board {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.card {
+    aspect-ratio: 1;
+    background: #fff;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2.5rem;
+    cursor: pointer;
+    transition: 0.4s;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    user-select: none;
+}
+
+.card.flipped {
+    background: #f9f9f9;
+    transform: rotateY(180deg);
+}
+
+.card.matched {
+    background: #2ed573;
+    color: #fff;
+    cursor: default;
+    transform: scale(0.95);
+}
+
+.card:not(.flipped):not(.matched):hover {
+    transform: scale(1.05);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+}
+
+/* Loading spinner */
+.loading {
+    color: #fff;
+    font-size: 1.2rem;
+    padding: 20px;
+}
+
+/* Responsive */
+@media (max-width: 500px) {
+    .container {
+        min-width: auto;
+        width: 95%;
+        padding: 15px;
+    }
+    .game-board {
+        gap: 10px;
+    }
+    .card {
+        font-size: 1.8rem;
+    }
+}
